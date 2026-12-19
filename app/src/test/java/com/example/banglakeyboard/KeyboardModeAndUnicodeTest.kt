@@ -138,4 +138,20 @@ class KeyboardModeAndUnicodeTest {
         assertEquals("বাংলা", phonetic.transliterate("bangla"))
         assertEquals("কেমন আছো", phonetic.transliteratePhrase("kemon acho"))
     }
+
+    @Test
+    fun emojiKeyWithEmojiExistsAcrossAllModes() {
+        for (mode in InputMode.entries) {
+            val rows = KeyboardLayouts.getRows(
+                mode = mode,
+                layer = KeyboardLayer.ALPHA,
+                shifted = false,
+                convertPeriodToDanda = true
+            )
+            val emojiKey = rows.flatten().firstOrNull { it.type == KeyType.EMOJI }
+            assertTrue("Mode $mode should include an emoji key", emojiKey != null)
+            assertEquals("😊", emojiKey!!.label)
+            assertTrue("Emoji key should include quick-pick alternatives", emojiKey.alternatives.isNotEmpty())
+        }
+    }
 }

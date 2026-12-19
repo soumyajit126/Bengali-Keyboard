@@ -11,6 +11,7 @@ enum class KeyType {
     SPACE,
     SYMBOLS,
     LANGUAGE,
+    EMOJI,
     PERIOD
 }
 
@@ -447,11 +448,17 @@ object KeyboardLayouts {
         periodAlts: List<String> = emptyList(),
         spaceLabel: String
     ): List<KeySpec> = listOf(
-        KeySpec(symbolLabel, type = KeyType.SYMBOLS, weight = 1.45f),
+        KeySpec(symbolLabel, type = KeyType.SYMBOLS, weight = 1.35f),
         KeySpec(commaLabel, output = commaOutput, type = KeyType.CHAR, weight = 0.85f, alternatives = commaAlts),
-        KeySpec("🌐", type = KeyType.LANGUAGE, weight = 0.9f),
-        KeySpec(spaceLabel, output = " ", type = KeyType.SPACE, weight = 4.3f),
+        KeySpec(
+            label = "😊",
+            output = "😊",
+            type = KeyType.EMOJI,
+            weight = 0.9f,
+            alternatives = listOf("😂", "❤️", "🙏", "👍", "🥰", "😭", "🔥")
+        ),
+        KeySpec(spaceLabel, output = " ", type = KeyType.SPACE, weight = 3.7f),
         KeySpec(periodOutput, output = periodOutput, type = KeyType.PERIOD, weight = 0.85f, alternatives = periodAlts),
-        KeySpec("↵", type = KeyType.ENTER, weight = 1.45f)
+        KeySpec("↵", type = KeyType.ENTER, weight = 1.35f)
     )
 }

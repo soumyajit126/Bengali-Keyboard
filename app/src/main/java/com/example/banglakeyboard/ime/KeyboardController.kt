@@ -147,6 +147,10 @@ class KeyboardController(
             KeyType.SHIFT -> handleShift()
             KeyType.SYMBOLS -> toggleSymbols()
             KeyType.LANGUAGE -> cycleLanguageMode()
+            KeyType.EMOJI -> {
+                commitComposingIfAny(appendSpace = false)
+                onPanelSelected(KeyboardPanel.EMOJI)
+            }
         }
     }
 

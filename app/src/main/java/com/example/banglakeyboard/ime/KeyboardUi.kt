@@ -50,7 +50,6 @@ import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.EmojiEmotions
 import androidx.compose.material.icons.filled.KeyboardCapslock
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.LightMode
@@ -85,6 +84,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -154,6 +155,7 @@ fun LipiKeyboardSurface(
                 suggestions = state.suggestions,
                 isPasswordField = state.isPasswordField,
                 onSuggestionSelected = onSuggestionSelected,
+                onOpenEmoji = { onPanelSelected(KeyboardPanel.EMOJI) },
                 onToggleVoice = onToggleVoice,
                 isVoiceActive = speechState is SpeechState.Listening
             )
@@ -333,12 +335,23 @@ private fun ToolbarBar(
                 onClick = { onPanelSelected(KeyboardPanel.EMOJI) },
                 modifier = Modifier.testTag("toolbar_emoji_button")
             ) {
-                Icon(
-                    imageVector = Icons.Filled.EmojiEmotions,
-                    contentDescription = stringResource(R.string.cd_emoji),
-                    tint = if (activePanel == KeyboardPanel.EMOJI) palette.accent else palette.keyHintText,
-                    modifier = Modifier.size(20.dp)
-                )
+                Box(
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .background(
+                            if (activePanel == KeyboardPanel.EMOJI) palette.accent.copy(alpha = 0.2f)
+                            else Color.Transparent
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    val emojiCd = stringResource(R.string.cd_emoji)
+                    Text(
+                        text = "😊",
+                        fontSize = 19.sp,
+                        modifier = Modifier.semantics { contentDescription = emojiCd }
+                    )
+                }
             }
             IconButton(
                 onClick = { onPanelSelected(KeyboardPanel.CLIPBOARD) },
@@ -407,6 +420,7 @@ private fun SuggestionBar(
     suggestions: List<String>,
     isPasswordField: Boolean,
     onSuggestionSelected: (String) -> Unit,
+    onOpenEmoji: () -> Unit,
     onToggleVoice: () -> Unit,
     isVoiceActive: Boolean
 ) {
@@ -484,6 +498,17 @@ private fun SuggestionBar(
         }
 
         Spacer(modifier = Modifier.width(2.dp))
+        IconButton(
+            onClick = onOpenEmoji,
+            modifier = Modifier.testTag("suggestion_emoji_button")
+        ) {
+            val emojiCd = stringResource(R.string.cd_emoji)
+            Text(
+                text = "😊",
+                fontSize = 19.sp,
+                modifier = Modifier.semantics { contentDescription = emojiCd }
+            )
+        }
         Box(
             modifier = Modifier
                 .size(48.dp)
@@ -791,6 +816,15 @@ private fun KeyCap(
                 tint = textColor,
                 modifier = Modifier.size(19.dp)
             )
+            KeyType.EMOJI -> {
+                val emojiCd = stringResource(R.string.cd_emoji)
+                Text(
+                    text = key.label,
+                    fontSize = 19.sp,
+                    maxLines = 1,
+                    modifier = Modifier.semantics { contentDescription = emojiCd }
+                )
+            }
             KeyType.ENTER -> {
                 if (imeActionLabel == "↵") {
                     Icon(
