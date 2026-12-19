@@ -1,0 +1,6 @@
+{
+  "name": "Soumyajit Khan Keyboard",
+  "description": "A modern Bengali and English keyboard with phonetic typing and offline Bengali speech recognition, developed by Soumyajit Khan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
